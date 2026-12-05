@@ -190,7 +190,6 @@ details.more summary{cursor:pointer;color:var(--violet);font-size:15px;font-weig
         <div class="legend">
           <span><span class="dot" style="background:var(--pc)"></span> <span data-i18n="legPc"></span></span>
           <span><span class="dot" style="background:var(--oc)"></span> <span data-i18n="legOc"></span></span>
-          <label id="expToggleWrap"><input type="checkbox" id="showExpert"> <span data-i18n="legExp"></span></label>
           <span data-i18n="legClick"></span>
         </div>
       </div>
@@ -226,11 +225,9 @@ details.more summary{cursor:pointer;color:var(--violet);font-size:15px;font-weig
         </div>
 
         <div class="card">
-          <h3><span data-i18n="cutTitle"></span> <span id="cutVal"></span></h3>
-          <p class="note" data-i18n="cutHelp" style="margin-top:4px"></p>
-          <input type="range" id="cut" min="0.05" max="0.95" step="0.005" data-i18n-aria="cutAria">
-          <div class="row" id="presets"></div>
-          <p class="note" id="cutNote" style="margin-top:6px"></p>
+          <h3 data-i18n="whereTitle"></h3>
+          <p class="note" data-i18n="whereText" style="margin-top:4px"></p>
+          <p class="note" data-i18n="whereTip" style="margin-top:6px"></p>
         </div>
       </div>
     </div>
@@ -282,12 +279,12 @@ en: {
   shareTitle: "Help us improve PlasmaLENS",
   shareText: "We would be grateful if you shared images to help develop this website further. To keep your data safe, this page never uploads anything: images are shared only if you choose to send them for further analysis, and only after a data-sharing agreement has been signed. Thank you for your support.",
   contactLabel: "Contact:", contactName: "Xinyi Yang (杨昕怿)",
-  modelLine: "Model: XGBoost trained on PCMMD training images (3,546 expert-boxed cells), {n} measurements per cell, cut-off {cut}; explanations from exact TreeSHAP.",
+  modelLine: "Model: XGBoost trained on 3,546 labelled cells from the public PCMMD dataset, {n} measurements per cell; explanations from exact TreeSHAP.",
   sumLead: "Taking {groups} together, the probability that this is a plasma cell is {p} ({conf}), so it is counted as {call}.",
   callA_pc: "a plasma cell", callA_oc: "another nucleated cell", because: "Main reasons:",
   reason: "{label} is {v} (plasma cells usually {pcr}; other cells {ocr}). This {dir}.",
   dirPc: "supports a plasma cell", dirOc: "argues against a plasma cell", moreBtn: "Show the detailed analysis",
-  rangeTitle: "How this cell compares with expert-labelled cells",
+  rangeTitle: "How this cell compares with typical cells",
   rangeLede: "Pink band: typical range of plasma cells; teal band: typical range of other cells (the middle half of the training cells). The dot is this cell.",
   layMem: "Cell membrane", layNuc: "Nucleus", layCyto: "Cytoplasm", layHof: "Perinuclear hof (Golgi zone)", layOff: "Nucleus off-centre",
   noHof: "no clear hof", offsetTip: "The arrow shows which way the nucleus sits: {v} of the cell radius away from the centre (0 = centred). Plasma cells usually have an off-centre nucleus.",
@@ -303,6 +300,9 @@ en: {
   viewAria: "Microscope field with outlined cells", legPc: "Plasma cell", legOc: "Other nucleated cell", legExp: "Show PCMMD expert boxes", legClick: "Click a cell to see why.",
   engTitle: "Local engine", engNote: "Example results were computed with the same code. Recompute them here to see it work offline.",
   btnRun: "Recompute in my browser", btnCopy: "Copy results (CSV)", engIdle: "The first analysis downloads about 55 MB of program files, only once. After that, photos are analysed on this computer and never uploaded.",
+  whereTitle: "Where are my photos analysed?",
+  whereText: "On your own computer. The first analysis downloads the program (about 55 MB, once). After that, finding, measuring and classifying cells all happen in this browser. Photos are never uploaded to any server; the website only delivers the program.",
+  whereTip: "To check: after one photo has been analysed, disconnect from the internet and drop in another. It still works.",
   saved: "Saved {n} cells as plasmalens_cells.csv.",
   btnCsv: "Download per-cell results (CSV)",
   cutHelp: "PlasmaLENS gives every cell a score from 0 to 1, and cells above this line count as plasma cells. The default was fixed on the training data. If your stain or camera differs, spot-check 10 or more cells below and press “From my answers” to move the line closer to your own calls.",
@@ -311,7 +311,7 @@ en: {
   keyPc: "plasma cells", keyOc: "other nucleated cells",
   countTitle: "How cells are counted", modeAria: "Cell finding", mAuto: "Find cells automatically", mExp: "Use expert boxes",
   cutTitle: "Cut-off for “plasma cell”:", cutAria: "Probability cut-off",
-  spotTitle: "Spot-check the calls", spotLede: "No one needs to review every cell. Draw a sample, give your own call first, then compare with PlasmaLENS. For PCMMD examples you can also compare with the expert label: the call the PCMMD team of hematology experts gave each cell.",
+  spotTitle: "Spot-check the calls", spotLede: "No one needs to review every cell. Draw a sample, give your own call first, then compare with PlasmaLENS.",
   sampleAria: "Sample type", sRand: "20 random cells", sUnc: "20 least certain", resample: "New sample", blind: "Hide PlasmaLENS until I answer",
   whyTitle: "Why this call", whyEmpty: "Click a cell in the field or in the sample.",
   benchTitle: "All 10 PCMMD patients", benchAria: "Benchmark cut-off", bPre: "Pre-specified cut-off", bCal: "Calibrated on other 9", legExpertCount: "Expert count",
@@ -331,7 +331,7 @@ en: {
   rely4: "Use photos like the training data: aspirate smears, Romanowsky stain, 100× oil fields. Whole-slide scans are not supported yet.",
   rely5: "Plain-language reasons are written from the SHAP values by fixed rules, so they run offline and are reproducible.",
   modelTitle: "Model in use",
-  foot1: "Example photos and expert labels: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), licensed CC BY 4.0. Photos are shown unchanged.",
+  foot1: "Example photos: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), licensed CC BY 4.0. Photos are shown unchanged.",
   foot2: "PlasmaLENS is a research prototype. It is not a medical device and must not be used to diagnose or treat patients.",
   fieldEx: "PCMMD patient {p} · field {i} of {n}", reading: "Reading {name}…", dropStart: "Drop field photos to start", loadingEx: "Loading example…",
   cellsFound: "{n} cells found", analysing: "analysing…",
@@ -374,12 +374,12 @@ zh: {
   shareTitle: "欢迎帮助我们改进 PlasmaLENS",
   shareText: "我们非常欢迎您分享图片数据，帮助我们进一步完善这个网站。为了保护您的数据安全，本网页不会上传任何内容：只有在您主动选择发送、并签署数据共享协议之后，数据才会用于进一步分析。衷心感谢您的支持！",
   contactLabel: "联系人：", contactName: "杨昕怿（Xinyi Yang）",
-  modelLine: "模型：用 PCMMD 训练图像（3,546 个专家框选的细胞）训练的 XGBoost，每个细胞 {n} 项指标，阈值 {cut}；解释来自精确 TreeSHAP。",
+  modelLine: "模型：用 PCMMD 公开数据集中 3,546 个已标注细胞训练的 XGBoost，每个细胞测量 {n} 项指标；解释来自精确 TreeSHAP。",
   sumLead: "综合{groups}等结果判断，这个细胞是浆细胞的概率为 {p}（{conf}），因此计为{call}。",
   callA_pc: "浆细胞", callA_oc: "其他有核细胞", because: "主要原因：",
   reason: "{label}为 {v}（浆细胞常见 {pcr}，其他细胞常见 {ocr}），这一项{dir}。",
   dirPc: "支持判为浆细胞", dirOc: "不支持判为浆细胞", moreBtn: "查看详细分析",
-  rangeTitle: "这个细胞和专家标注细胞的对比",
+  rangeTitle: "这个细胞和典型细胞的对比",
   rangeLede: "粉色带：浆细胞的常见范围；青色带：其他细胞的常见范围（训练集中间 50% 的细胞）。圆点是这个细胞。",
   layMem: "细胞膜", layNuc: "细胞核", layCyto: "胞质", layHof: "核周淡染区（高尔基区）", layOff: "核偏位",
   noHof: "未见明显核周淡染区", offsetTip: "箭头表示细胞核偏向哪边：离细胞中心 {v} 个细胞半径（0 表示在正中间）。浆细胞的核通常偏在一边。",
@@ -395,6 +395,9 @@ zh: {
   viewAria: "显微镜视野，已圈出细胞", legPc: "浆细胞", legOc: "其他有核细胞", legExp: "显示 PCMMD 专家标注框", legClick: "点击细胞查看判断理由。",
   engTitle: "本地计算引擎", engNote: "示例结果是用同一套代码预先算好的。可以在这里重新计算，亲眼看到它在本机离线运行。",
   btnRun: "在我的浏览器中重新计算", btnCopy: "复制结果（CSV）", engIdle: "第一次分析需要下载约 55 MB 的分析程序（只需一次）。之后照片都在这台电脑上计算，不会上传。",
+  whereTitle: "照片在哪里计算？",
+  whereText: "在你自己的电脑上。第一次分析时，浏览器会下载分析程序（约 55 MB，只需一次）。之后找细胞、测量和判断，都在这台电脑的浏览器里完成。照片不会上传到任何服务器，网站只负责把程序发给你。",
+  whereTip: "想验证的话：分析完一张照片后断开网络，再拖入一张，照样能算出结果。",
   saved: "已保存 {n} 个细胞的结果（plasmalens_cells.csv）。",
   btnCsv: "下载每个细胞的结果（CSV）",
   cutHelp: "模型给每个细胞打一个 0 到 1 的分数，超过这条线就算浆细胞。默认值是用训练数据定好的。如果你们实验室的染色或相机不一样，可以先在下面抽查 10 个以上细胞，再点“按我的判断”，让这条线贴近你的判断。",
@@ -403,7 +406,7 @@ zh: {
   keyPc: "浆细胞", keyOc: "其他有核细胞",
   countTitle: "细胞怎么计数", modeAria: "找细胞方式", mAuto: "自动找细胞", mExp: "使用专家框",
   cutTitle: "判为浆细胞的阈值：", cutAria: "概率阈值",
-  spotTitle: "抽查判断结果", spotLede: "不需要逐个检查每个细胞。随机抽一批，先给出你自己的判断，再和 PlasmaLENS 对比。PCMMD 示例还能和“专家标注”对比，也就是 PCMMD 数据集里血液学专家团队给每个细胞做的分类。",
+  spotTitle: "抽查判断结果", spotLede: "不需要逐个检查每个细胞。随机抽一批，先给出你自己的判断，再和 PlasmaLENS 对比。",
   sampleAria: "抽样方式", sRand: "随机 20 个细胞", sUnc: "最没把握的 20 个", resample: "重新抽样", blind: "我回答前先隐藏 PlasmaLENS 的判断",
   whyTitle: "为什么这样判断", whyEmpty: "点击视野中或抽样里的一个细胞。",
   benchTitle: "PCMMD 全部 10 位病人", benchAria: "对比所用阈值", bPre: "预设阈值", bCal: "用另外 9 位校准", legExpertCount: "专家计数",
@@ -423,7 +426,7 @@ zh: {
   rely4: "请使用和训练数据相似的照片：穿刺涂片、Romanowsky 类染色、100× 油镜视野。暂不支持全玻片扫描图。",
   rely5: "通俗解释是按固定规则根据 SHAP 值生成的，因此可以离线运行，结果可重复。",
   modelTitle: "当前使用的模型",
-  foot1: "示例照片和专家标注来自 PCMMD（Plasma Cells for Multiple Myeloma Diagnosis，Andrade 等，Scientific Data 2025），采用 CC BY 4.0 许可。照片未作任何修改。",
+  foot1: "示例照片来自 PCMMD（Plasma Cells for Multiple Myeloma Diagnosis，Andrade 等，Scientific Data 2025），采用 CC BY 4.0 许可。照片未作任何修改。",
   foot2: "PlasmaLENS 是研究原型，不是医疗器械，不得用于病人的诊断或治疗。",
   fieldEx: "PCMMD 病人 {p} · 第 {i}/{n} 个视野", reading: "正在读取 {name}…", dropStart: "拖入视野照片即可开始", loadingEx: "正在加载示例…",
   cellsFound: "找到 {n} 个细胞", analysing: "分析中…",
@@ -466,12 +469,12 @@ es: {
   shareTitle: "Ayúdenos a mejorar PlasmaLENS",
   shareText: "Le agradeceríamos que compartiera imágenes para seguir desarrollando este sitio. Para proteger sus datos, esta página nunca sube nada: las imágenes solo se comparten si usted decide enviarlas para un análisis posterior y tras firmar un acuerdo de cesión de datos. Gracias por su apoyo.",
   contactLabel: "Contacto:", contactName: "Xinyi Yang (杨昕怿)",
-  modelLine: "Modelo: XGBoost entrenado con imágenes de entrenamiento de PCMMD (3546 células delimitadas por expertos), {n} mediciones por célula, umbral {cut}; explicaciones mediante TreeSHAP exacto.",
+  modelLine: "Modelo: XGBoost entrenado con 3546 células etiquetadas del conjunto público PCMMD, {n} mediciones por célula; explicaciones con TreeSHAP exacto.",
   sumLead: "Teniendo en cuenta {groups}, la probabilidad de que sea una célula plasmática es {p} ({conf}); por eso se cuenta como {call}.",
   callA_pc: "célula plasmática", callA_oc: "otra célula nucleada", because: "Motivos principales:",
   reason: "{label}: {v} (en las plasmáticas suele ser {pcr}; en otras células, {ocr}). Esto {dir}.",
   dirPc: "apoya que sea una célula plasmática", dirOc: "va en contra de que sea una célula plasmática", moreBtn: "Ver el análisis detallado",
-  rangeTitle: "Comparación con células etiquetadas por expertos",
+  rangeTitle: "Comparación con células típicas",
   rangeLede: "Franja rosa: rango habitual de las células plasmáticas; franja turquesa: rango habitual de otras células (la mitad central de las células de entrenamiento). El punto es esta célula.",
   layMem: "Membrana celular", layNuc: "Núcleo", layCyto: "Citoplasma", layHof: "Halo perinuclear (zona de Golgi)", layOff: "Núcleo excéntrico",
   noHof: "sin halo claro", offsetTip: "La flecha indica hacia dónde está desplazado el núcleo: a {v} del radio celular del centro (0 = centrado). Las células plasmáticas suelen tener el núcleo excéntrico.",
@@ -487,6 +490,9 @@ es: {
   viewAria: "Campo microscópico con las células delimitadas", legPc: "Célula plasmática", legOc: "Otra célula nucleada", legExp: "Mostrar los recuadros de los expertos de PCMMD", legClick: "Haga clic en una célula para ver el motivo.",
   engTitle: "Motor local", engNote: "Los resultados de ejemplo se calcularon con el mismo código. Recalcúlelos aquí para comprobar que funciona sin conexión.",
   btnRun: "Recalcular en mi navegador", btnCopy: "Copiar resultados (CSV)", engIdle: "El primer análisis descarga unos 55 MB de archivos del programa, una sola vez. Después, las fotos se analizan en este ordenador y nunca se suben.",
+  whereTitle: "¿Dónde se analizan mis fotos?",
+  whereText: "En su propio ordenador. El primer análisis descarga el programa (unos 55 MB, una sola vez). Después, la detección, la medición y la clasificación de las células se hacen en este navegador. Las fotos nunca se suben a ningún servidor; el sitio web solo entrega el programa.",
+  whereTip: "Para comprobarlo: después de analizar una foto, desconéctese de internet y arrastre otra. Seguirá funcionando.",
   saved: "Se guardaron {n} células en plasmalens_cells.csv.",
   btnCsv: "Descargar resultados por célula (CSV)",
   cutHelp: "PlasmaLENS da a cada célula una puntuación de 0 a 1, y las que superan esta línea cuentan como células plasmáticas. El valor por defecto se fijó con los datos de entrenamiento. Si su tinción o su cámara son distintas, revise 10 o más células abajo y pulse «Según mis respuestas» para acercar la línea a su criterio.",
@@ -495,7 +501,7 @@ es: {
   keyPc: "células plasmáticas", keyOc: "otras células nucleadas",
   countTitle: "Cómo se cuentan las células", modeAria: "Detección de células", mAuto: "Detectar células automáticamente", mExp: "Usar los recuadros de los expertos",
   cutTitle: "Umbral para «célula plasmática»:", cutAria: "Umbral de probabilidad",
-  spotTitle: "Revisión por muestreo", spotLede: "No hace falta revisar todas las células. Extraiga una muestra, dé primero su propia clasificación y compárela con PlasmaLENS. En los ejemplos de PCMMD también puede compararla con la etiqueta de los expertos: la clasificación que el equipo de expertos en hematología de PCMMD dio a cada célula.",
+  spotTitle: "Revisión por muestreo", spotLede: "No hace falta revisar todas las células. Extraiga una muestra, dé primero su propia clasificación y compárela con PlasmaLENS.",
   sampleAria: "Tipo de muestra", sRand: "20 células al azar", sUnc: "Las 20 más dudosas", resample: "Nueva muestra", blind: "Ocultar PlasmaLENS hasta que responda",
   whyTitle: "Por qué esta clasificación", whyEmpty: "Haga clic en una célula del campo o de la muestra.",
   benchTitle: "Los 10 pacientes de PCMMD", benchAria: "Umbral de la comparación", bPre: "Umbral preespecificado", bCal: "Calibrado con los otros 9", legExpertCount: "Recuento del experto",
@@ -515,7 +521,7 @@ es: {
   rely4: "Use fotos similares a los datos de entrenamiento: frotis de aspirado, tinción de Romanowsky, campos con inmersión 100×. Todavía no se admiten preparaciones digitalizadas completas.",
   rely5: "Las explicaciones en lenguaje sencillo se redactan a partir de los valores SHAP con reglas fijas, por lo que funcionan sin conexión y son reproducibles.",
   modelTitle: "Modelo en uso",
-  foot1: "Fotos de ejemplo y etiquetas de expertos: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), con licencia CC BY 4.0. Las fotos se muestran sin modificar.",
+  foot1: "Fotos de ejemplo: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), con licencia CC BY 4.0. Las fotos se muestran sin modificar.",
   foot2: "PlasmaLENS es un prototipo de investigación. No es un producto sanitario y no debe usarse para diagnosticar ni tratar a pacientes.",
   fieldEx: "Paciente {p} de PCMMD · campo {i} de {n}", reading: "Leyendo {name}…", dropStart: "Arrastre fotos de campo para empezar", loadingEx: "Cargando el ejemplo…",
   cellsFound: "{n} células encontradas", analysing: "analizando…",
@@ -695,31 +701,6 @@ function renderCount() {
   $("#nPc").textContent = ni(npc); $("#nOc").textContent = ni(n - npc);
 }
 
-/* ---------- cut-off ---------- */
-function answerCut() {
-  const cs = cells(), lab = cs.filter(x => S.spot.ans[x.key] === "pc" || S.spot.ans[x.key] === "oc");
-  if (lab.length < 10) return null;
-  const want = lab.filter(x => S.spot.ans[x.key] === "pc").length;
-  const ps = lab.map(x => x.c.p).sort((a, b) => b - a);
-  if (want === 0) return Math.min(0.95, ps[0] + 0.005);
-  if (want === lab.length) return Math.max(0.05, ps[ps.length-1] - 0.005);
-  return Math.max(0.05, Math.min(0.95, (ps[want-1] + ps[want]) / 2));
-}
-function setCut(v, src) {
-  if (v == null) return; S.cut = Math.round(v*1000)/1000; S.cutSrc = src || "custom";
-  $("#cut").value = S.cut; $("#cutVal").textContent = nf(S.cut, 3);
-  renderPresets(); renderCount(); drawView(); drawSpot(); showDetail();
-}
-function renderPresets() {
-  const items = [["pre", t("prePreset", {v: nf(S.meta.cutoff, 2)}), S.meta.cutoff]];
-  const a = answerCut(); items.push(["ans", a == null ? t("ansWait") : t("ansPreset", {v: nf(a, 2)}), a]);
-  $("#presets").innerHTML = items.map(([k, txt, v]) => `<button class="btn ghost" data-k="${k}" ${v == null ? "disabled" : ""} aria-pressed="${S.cutSrc === k}" style="${S.cutSrc === k ? "background:var(--violet-soft)" : ""}">${esc(txt)}</button>`).join("");
-  $("#presets").querySelectorAll("button").forEach(b => b.onclick = () => { const it = items.find(x => x[0] === b.dataset.k); setCut(it[2], it[0]); });
-  $("#cutNote").textContent = {pre: t("notePre"), ans: t("noteAns"), custom: t("noteCustom")}[S.cutSrc] || "";
-  $("#cutVal").textContent = nf(S.cut, 3);
-}
-$("#cut").addEventListener("input", e => setCut(+e.target.value, "custom"));
-
 /* ---------- spot-check ---------- */
 function sample() {
   const cs = cells(); if (!cs.length) return [];
@@ -737,12 +718,11 @@ function thumb(cv, x, size) {
 }
 function drawSpot() {
   const sm = sample(); S.spot.keys = sm.map(x => x.key);
-  const blind = $("#blind").checked, ex = S.src === "ex";
+  const blind = $("#blind").checked;
   $("#spot").innerHTML = sm.length ? sm.map(x => {
     const a = S.spot.ans[x.key], show = !blind || a, call = isPc(x.c) ? t("btnPc") : t("btnOc");
     const agreeMe = a ? ((a === "pc") === isPc(x.c)) : null;
     let res = show ? t("lensSays", {call: esc(call), p: pf(x.c.p)}) + (agreeMe == null ? "" : agreeMe ? ` <span class="ok">${esc(t("agreesYou"))}</span>` : ` <span class="no">${esc(t("differs"))}</span>`) : esc(t("yourCall"));
-    if (show && ex) res += "<br>" + t("expertSays", {v: esc(x.exp == null ? t("notBoxed") : x.exp ? t("plasmaLc") : t("otherLc"))});
     return `<div class="cc ${S.selCell === x.key ? "sel" : ""}" data-k="${x.key}"><canvas></canvas><div class="ans"><button data-a="pc" aria-pressed="${a === "pc"}">${esc(t("btnPc"))}</button><button data-a="oc" aria-pressed="${a === "oc"}">${esc(t("btnOc"))}</button></div><div class="res">${res}</div>${show ? `<button class="why-btn" data-why="1">${esc(t("whyBtn"))}</button>` : ""}</div>`;
   }).join("") : `<p class="note">${esc(t("emptySpot"))}</p>`;
   $("#spot").querySelectorAll(".cc").forEach(el => {
@@ -750,15 +730,13 @@ function drawSpot() {
     if (draw && (!blind || S.spot.ans[x.key])) draw(x.c.cell, isPc(x.c) ? css("--pc") : css("--oc"), 3);
     el.onclick = e => { const btn = e.target.closest("button"), why = btn && btn.dataset.why;
       if (btn && !why) { S.spot.ans[x.key] = S.spot.ans[x.key] === btn.dataset.a ? undefined : btn.dataset.a; }
-      S.selCell = x.key; S.sel = x.i; drawStrip(); drawView(); drawSpot(); showDetail(); renderPresets();
+      S.selCell = x.key; S.sel = x.i; drawStrip(); drawView(); drawSpot(); showDetail();
       if (why) $("#detail").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); };
   });
   const lab = sm.filter(x => S.spot.ans[x.key] === "pc" || S.spot.ans[x.key] === "oc");
   const agree = lab.filter(x => (S.spot.ans[x.key] === "pc") === isPc(x.c)).length;
   let h = `<span class="tag">${t("answered", {a: lab.length, n: sm.length})}</span>`;
   if (lab.length) h += `<span class="tag">${t("agreeLens", {a: agree, b: lab.length})}</span>`;
-  if (ex) { const m = sm.filter(x => x.exp != null); if (m.length) h += `<span class="tag">${t("agreeLensExp", {a: m.filter(x => (isPc(x.c) ? 1 : 0) === x.exp).length, b: m.length})}</span>`;
-    const me = lab.filter(x => x.exp != null); if (me.length) h += `<span class="tag">${t("agreeYouExp", {a: me.filter(x => (S.spot.ans[x.key] === "pc" ? 1 : 0) === x.exp).length, b: me.length})}</span>`; }
   $("#spotSum").innerHTML = h;
 }
 $("#resample").onclick = () => { S.spot.seed++; drawSpot(); };
@@ -811,7 +789,7 @@ async function showDetail() {
   box.innerHTML = `<h3>${esc(t("whyTitle"))}</h3><canvas id="dcv" width="600" height="600"></canvas>
     <div class="layers">${chips.map(([k, txt, sw, dis]) => `<button data-l="${k}" aria-pressed="${!dis && S.layers[k]}" ${dis ? "disabled" : ""}><span class="sw" style="${sw}"></span>${esc(txt)}</button>`).join("")}</div>
     <p class="note" style="margin-top:6px">${esc(t("annotNote"))}${c.offset != null ? " " + esc(t("offsetTip", {v: nf(c.offset, 2)})) : ""}</p>
-    <p class="sumv"><b style="color:${col}">${esc(pc ? t("callPc") : t("callOc"))}</b> · ${esc(conf)}${x.exp != null ? " · " + t("expertIs", {v: esc(x.exp ? t("plasmaLc") : t("otherLc"))}) : ""}</p>
+    <p class="sumv"><b style="color:${col}">${esc(pc ? t("callPc") : t("callOc"))}</b> · ${esc(conf)}</p>
     <p class="why">${esc(lead)}</p>
     ${reasons ? `<p class="why"><b>${esc(t("because"))}</b></p><ul class="reasons">${reasons}</ul>` : ""}
     ${split ? `<div class="flag">${esc(split)}</div>` : ""}
@@ -893,7 +871,7 @@ async function recompute() {
   S.computed = "browser";
   if (err) status("stopped", {m: err.message});
   else { status("analysedAll", {n: imgs.length, s: Math.round((performance.now() - t0) / 1000)}); $("#copy").hidden = false; }
-  renderCount(); drawView(); drawSpot(); showDetail(); renderPresets();
+  renderCount(); drawView(); drawSpot(); showDetail();
 }
 
 async function addOwn(files) {
@@ -928,7 +906,6 @@ $("#copy").onclick = async () => {
 /* ---------- source / mode switches ---------- */
 $("#srcEx").onclick = () => { segSet($("#srcEx"), $("#srcOwn"), true); $("#exBox").hidden = false; $("#ownBox").hidden = true; loadPatient(S.pid); };
 $("#srcOwn").onclick = () => { segSet($("#srcEx"), $("#srcOwn"), false); $("#exBox").hidden = true; $("#ownBox").hidden = false; if (S.src !== "own") { S.src = "own"; S.imgs = []; renderAll(); } };
-$("#showExpert").onchange = e => { S.showExp = e.target.checked; drawView(); };
 
 function renderPts() {
   $("#pts").innerHTML = S.man.patients.map(p => `<button data-p="${esc(p.id)}" aria-pressed="${p.id === S.pid && S.src === "ex"}">${esc(p.id)}<small>${esc(p.diagnosis === "diseased" ? t("dxDiseased") : t("dxNormal"))}</small></button>`).join("");
@@ -937,9 +914,7 @@ function renderPts() {
   $("#ptNote").textContent = t("ptNote", {id: p.id, pct: pctS(p.expert_pct), a: p.expert_plasma, n: p.expert_total, dx: p.diagnosis === "diseased" ? t("dxDiseased") : t("dxNormal"), k: p.images.length});
 }
 function renderAll() {
-  $("#expToggleWrap").hidden = S.src !== "ex";
   if (S.man) renderPts();
-  if (S.meta) renderPresets();
   drawStrip(); drawView(); renderCount(); drawSpot(); showDetail();
 }
 function renderModel() {
@@ -951,7 +926,7 @@ applyStatic(); renderStatus();
 (async () => {
   try {
     [S.meta, S.man] = await Promise.all([getJSON("model/meta.json"), getJSON("examples/manifest.json")]);
-    S.cut = S.meta.cutoff; $("#cut").value = S.cut; renderModel();
+    S.cut = S.meta.cutoff; renderModel();
     S.pre = (await getJSON("examples/precomputed.json", true)) || {};
     await loadPatient(S.pid);
   } catch (e) { $("#fieldName").textContent = t("loadErr", {m: e.message}); }
