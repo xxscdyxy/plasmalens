@@ -240,7 +240,8 @@ details.more summary{cursor:pointer;color:var(--violet);font-size:15px;font-weig
     <p class="lede" style="margin-top:0" data-i18n="spotLede"></p>
     <div class="row" style="margin-top:12px">
       <div class="seg" role="group" data-i18n-aria="sampleAria">
-        <button id="sRand" aria-pressed="true" data-i18n="sRand"></button>
+        <button id="sEx" aria-pressed="true" data-i18n="sEx"></button>
+        <button id="sRand" aria-pressed="false" data-i18n="sRand"></button>
         <button id="sUnc" aria-pressed="false" data-i18n="sUnc"></button>
       </div>
       <button class="btn ghost" id="resample" data-i18n="resample"></button>
@@ -311,8 +312,8 @@ en: {
   keyPc: "plasma cells", keyOc: "other nucleated cells",
   countTitle: "How cells are counted", modeAria: "Cell finding", mAuto: "Find cells automatically", mExp: "Use expert boxes",
   cutTitle: "Cut-off for “plasma cell”:", cutAria: "Probability cut-off",
-  spotTitle: "Spot-check the calls", spotLede: "No one needs to review every cell. Draw a sample, give your own call first, then compare with PlasmaLENS.",
-  sampleAria: "Sample type", sRand: "20 random cells", sUnc: "20 least certain", resample: "New sample", blind: "Hide PlasmaLENS until I answer",
+  spotTitle: "Spot-check the calls", spotLede: "No one needs to review every cell. Start with the example cells or draw a random sample, give your own call first, then compare with PlasmaLENS.",
+  sampleAria: "Sample type", sRand: "20 random cells", sUnc: "20 least certain", sEx: "Example cells", resample: "New sample", blind: "Hide PlasmaLENS until I answer",
   whyTitle: "Why this call", whyEmpty: "Click a cell in the field or in the sample.",
   benchTitle: "All 10 PCMMD patients", benchAria: "Benchmark cut-off", bPre: "Pre-specified cut-off", bCal: "Calibrated on other 9", legExpertCount: "Expert count",
   benchLede: "Every field of all 10 patients ({ne} expert-boxed cells in {ni} photos) was run through this page's own code. PlasmaLENS found {nf} complete nucleated cells by itself, including {nm} of the expert-boxed ones ({r}); the rest are cells the experts did not box. Open circles are the expert counts.",
@@ -406,8 +407,8 @@ zh: {
   keyPc: "浆细胞", keyOc: "其他有核细胞",
   countTitle: "细胞怎么计数", modeAria: "找细胞方式", mAuto: "自动找细胞", mExp: "使用专家框",
   cutTitle: "判为浆细胞的阈值：", cutAria: "概率阈值",
-  spotTitle: "抽查判断结果", spotLede: "不需要逐个检查每个细胞。随机抽一批，先给出你自己的判断，再和 PlasmaLENS 对比。",
-  sampleAria: "抽样方式", sRand: "随机 20 个细胞", sUnc: "最没把握的 20 个", resample: "重新抽样", blind: "我回答前先隐藏 PlasmaLENS 的判断",
+  spotTitle: "抽查判断结果", spotLede: "不需要逐个检查每个细胞。可以先看示例细胞，也可以随机抽一批：先给出你自己的判断，再和 PlasmaLENS 对比。",
+  sampleAria: "抽样方式", sRand: "随机 20 个细胞", sUnc: "最没把握的 20 个", sEx: "示例细胞", resample: "重新抽样", blind: "我回答前先隐藏 PlasmaLENS 的判断",
   whyTitle: "为什么这样判断", whyEmpty: "点击视野中或抽样里的一个细胞。",
   benchTitle: "PCMMD 全部 10 位病人", benchAria: "对比所用阈值", bPre: "预设阈值", bCal: "用另外 9 位校准", legExpertCount: "专家计数",
   benchLede: "10 位病人的全部视野（{ni} 张照片，{ne} 个专家框选的细胞）都用本页面的代码跑了一遍。PlasmaLENS 自己找到 {nf} 个完整的有核细胞，其中包括专家框选细胞中的 {nm} 个（{r}）；其余是专家没有框的细胞。空心圆是专家计数。",
@@ -501,8 +502,8 @@ es: {
   keyPc: "células plasmáticas", keyOc: "otras células nucleadas",
   countTitle: "Cómo se cuentan las células", modeAria: "Detección de células", mAuto: "Detectar células automáticamente", mExp: "Usar los recuadros de los expertos",
   cutTitle: "Umbral para «célula plasmática»:", cutAria: "Umbral de probabilidad",
-  spotTitle: "Revisión por muestreo", spotLede: "No hace falta revisar todas las células. Extraiga una muestra, dé primero su propia clasificación y compárela con PlasmaLENS.",
-  sampleAria: "Tipo de muestra", sRand: "20 células al azar", sUnc: "Las 20 más dudosas", resample: "Nueva muestra", blind: "Ocultar PlasmaLENS hasta que responda",
+  spotTitle: "Revisión por muestreo", spotLede: "No hace falta revisar todas las células. Empiece por las células de ejemplo o extraiga una muestra al azar, dé primero su propia clasificación y compárela con PlasmaLENS.",
+  sampleAria: "Tipo de muestra", sRand: "20 células al azar", sUnc: "Las 20 más dudosas", sEx: "Células de ejemplo", resample: "Nueva muestra", blind: "Ocultar PlasmaLENS hasta que responda",
   whyTitle: "Por qué esta clasificación", whyEmpty: "Haga clic en una célula del campo o de la muestra.",
   benchTitle: "Los 10 pacientes de PCMMD", benchAria: "Umbral de la comparación", bPre: "Umbral preespecificado", bCal: "Calibrado con los otros 9", legExpertCount: "Recuento del experto",
   benchLede: "Todos los campos de los 10 pacientes ({ne} células delimitadas por expertos en {ni} fotos) se procesaron con el propio código de esta página. PlasmaLENS encontró por sí mismo {nf} células nucleadas completas, incluidas {nm} de las delimitadas por expertos ({r}); el resto son células que los expertos no delimitaron. Los círculos huecos son los recuentos del experto.",
@@ -576,7 +577,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const probe = document.createElement("span"); probe.hidden = true; document.body.appendChild(probe);
 const css = n => { probe.style.color = "var(" + n + ")"; return getComputedStyle(probe).color; };  // canvas needs a resolved colour
 const S = {meta:null, man:null, resCache:{}, bench:null, src:"ex", pid:"02", mode:"auto", cut:0.37, cutSrc:"pre",
-  imgs:[], sel:0, selCell:null, showExp:false, spot:{kind:"rand", seed:1, keys:[], ans:{}}, computed:"stored", benchMode:"pre", status:{k:"engIdle", v:{}}};
+  imgs:[], sel:0, selCell:null, showExp:false, spot:{kind:"ex", seed:1, keys:[], ans:{}}, computed:"stored", benchMode:"pre", status:{k:"engIdle", v:{}}};
 const logit = p => Math.log(p/(1-p));
 const ML = () => (LANG !== "en" && S.meta && S.meta.i18n && S.meta.i18n[LANG]) || S.meta;   // model texts in the chosen language
 
@@ -738,6 +739,8 @@ function renderCount() {
 /* ---------- spot-check ---------- */
 function sample() {
   const cs = cells(); if (!cs.length) return [];
+  const exList = exampleList();
+  if (S.spot.kind === "ex" && exList.length) { const by = new Map(cs.map(x => [x.key, x])); return exList.map(([i, j]) => by.get(i + "-" + j)).filter(Boolean); }
   if (S.spot.kind === "unc") { const lc = logit(S.cut), u = p => Math.abs(logit(Math.min(Math.max(p, 1e-6), 1 - 1e-6)) - lc); return cs.slice().sort((a, b) => u(a.c.p) - u(b.c.p)).slice(0, 20); }
   let s = S.spot.seed * 9301 + 49297; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   return cs.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).slice(0, 20).map(x => x[1]);
@@ -773,11 +776,20 @@ function drawSpot() {
   if (lab.length) h += `<span class="tag">${t("agreeLens", {a: agree, b: lab.length})}</span>`;
   $("#spotSum").innerHTML = h;
 }
-$("#resample").onclick = () => { S.spot.seed++; drawSpot(); };
 $("#blind").onchange = drawSpot;
 const segSet = (a, b, onA) => { a.setAttribute("aria-pressed", onA); b.setAttribute("aria-pressed", !onA); };
-$("#sRand").onclick = () => { S.spot.kind = "rand"; segSet($("#sRand"), $("#sUnc"), true); drawSpot(); };
-$("#sUnc").onclick = () => { S.spot.kind = "unc"; segSet($("#sRand"), $("#sUnc"), false); drawSpot(); };
+// example cells: a hand-picked set of clearly drawn cells per example patient (results.json "examples"); random and least-certain stay available
+function exampleList() { const R = S.src === "ex" && S.resCache[S.pid]; return (R && R.examples) || []; }
+function setKind(k) {
+  S.spot.kind = k;
+  const has = exampleList().length > 0; $("#sEx").hidden = !has;
+  const shown = k === "ex" && !has ? "rand" : k;
+  [["sEx", "ex"], ["sRand", "rand"], ["sUnc", "unc"]].forEach(([id, v]) => $("#" + id).setAttribute("aria-pressed", String(v === shown)));
+}
+$("#sEx").onclick = () => { setKind("ex"); drawSpot(); };
+$("#sRand").onclick = () => { setKind("rand"); drawSpot(); };
+$("#sUnc").onclick = () => { setKind("unc"); drawSpot(); };
+$("#resample").onclick = () => { S.spot.seed++; setKind("rand"); drawSpot(); };
 
 /* ---------- explanation ---------- */
 S.layers = {mem: true, nuc: true, cyto: true, hof: true, off: true};
@@ -950,7 +962,7 @@ function renderPts() {
 }
 function renderAll() {
   if (S.man) renderPts();
-  drawStrip(); drawView(); renderCount(); drawSpot(); showDetail();
+  drawStrip(); drawView(); renderCount(); setKind(S.spot.kind); drawSpot(); showDetail();
 }
 function renderModel() {
   $("#modelLine").textContent = t("modelLine", {n: S.meta.n_features, cut: nf(S.meta.cutoff, 3)});
