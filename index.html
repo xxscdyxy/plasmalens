@@ -685,7 +685,7 @@ function drawView() {
     im.expert.forEach(e => { ctx.strokeStyle = e[4] ? pc : oc; ctx.strokeRect(ox + e[0]*k, oy + e[1]*k, (e[2]-e[0])*k, (e[3]-e[1])*k); });
     ctx.setLineDash([]);
   }
-  const r = im.res && im.res[S.mode];
+  const r = im.disp ? im.res && im.res[S.mode] : null;   // outlines only once the photo itself is on screen
   let n = 0;
   if (r) r.cells.forEach((c, j) => {
     if (c.p == null) return; n++;
@@ -696,7 +696,7 @@ function drawView() {
     ctx.strokeStyle = isPc(c) ? pc : oc; ctx.lineWidth = sel ? 4.5 : 3; ctx.stroke(path);
   });
   $("#fieldName").textContent = S.src === "ex" ? t("fieldEx", {p: S.pid, i: S.sel + 1, n: S.imgs.length}) : im.name;
-  $("#fieldCells").textContent = r ? t("cellsFound", {n}) : (im.pending ? t(S.src === "ex" ? "loadingEx" : "analysing") : "");
+  $("#fieldCells").textContent = r ? t("cellsFound", {n}) : (im.pending || !im.disp ? t(S.src === "ex" ? "loadingEx" : "analysing") : "");
 }
 view.addEventListener("click", ev => {
   const im = S.imgs[S.sel], f = view._fit; if (!im || !f || !im.res || !im.res[S.mode]) return;
