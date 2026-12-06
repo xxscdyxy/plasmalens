@@ -331,7 +331,7 @@ en: {
   rely4: "Use photos like the training data: aspirate smears, Romanowsky stain, 100× oil fields. Whole-slide scans are not supported yet.",
   rely5: "Plain-language reasons are written from the SHAP values by fixed rules, so they run offline and are reproducible.",
   modelTitle: "Model in use",
-  foot1: "Example photos: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), licensed CC BY 4.0. Photos are shown unchanged.",
+  foot1: "Example photos: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), licensed CC BY 4.0. Photos are resized for faster loading; the analysis used the full-size originals.",
   foot2: "PlasmaLENS is a research prototype. It is not a medical device and must not be used to diagnose or treat patients.",
   fieldEx: "PCMMD patient {p} · field {i} of {n}", reading: "Reading {name}…", dropStart: "Drop field photos to start", loadingEx: "Loading example…",
   cellsFound: "{n} cells found", analysing: "analysing…",
@@ -363,7 +363,7 @@ en: {
   copied: "Copied {n} cells as CSV.", copyBlocked: "Copy was blocked by the browser.",
   modeAuto: "PlasmaLENS finds every complete nucleated cell itself, as it would on your photos. The PCMMD experts boxed only some cells, so totals differ.",
   modeExpert: "Uses the PCMMD expert boxes, as in the paper's analysis: only the classification step is tested.",
-  ptNote: "Patient {id} ({dx}) · {k} of its fields shown here.", dxDiseased: "diseased", dxNormal: "normal",
+  ptNote: "Patient {id} ({dx}) · all {k} fields.", dxDiseased: "diseased", dxNormal: "normal",
   rTrained: "Trained on", rMeasure: "Measurements", rMeasureV: "{n} per cell", rClassifier: "Classifier",
   rClassifierV: "XGBoost, 500 trees, depth 6, learning rate 0.05; 3 seeds averaged", rCut: "Cut-off", rExplain: "Explanations",
   rExplainV: "Exact TreeSHAP from XGBoost, averaged over the 3 models", loadErr: "Could not load the example files: {m}"
@@ -426,7 +426,7 @@ zh: {
   rely4: "请使用和训练数据相似的照片：穿刺涂片、Romanowsky 类染色、100× 油镜视野。暂不支持全玻片扫描图。",
   rely5: "通俗解释是按固定规则根据 SHAP 值生成的，因此可以离线运行，结果可重复。",
   modelTitle: "当前使用的模型",
-  foot1: "示例照片来自 PCMMD（Plasma Cells for Multiple Myeloma Diagnosis，Andrade 等，Scientific Data 2025），采用 CC BY 4.0 许可。照片未作任何修改。",
+  foot1: "示例照片来自 PCMMD（Plasma Cells for Multiple Myeloma Diagnosis，Andrade 等，Scientific Data 2025），采用 CC BY 4.0 许可。为了加载更快，照片已缩小；分析用的是原尺寸照片。",
   foot2: "PlasmaLENS 是研究原型，不是医疗器械，不得用于病人的诊断或治疗。",
   fieldEx: "PCMMD 病人 {p} · 第 {i}/{n} 个视野", reading: "正在读取 {name}…", dropStart: "拖入视野照片即可开始", loadingEx: "正在加载示例…",
   cellsFound: "找到 {n} 个细胞", analysing: "分析中…",
@@ -458,7 +458,7 @@ zh: {
   copied: "已复制 {n} 个细胞（CSV）。", copyBlocked: "浏览器阻止了复制。",
   modeAuto: "PlasmaLENS 自己找出每个完整的有核细胞，和处理你自己的照片时一样。PCMMD 专家只框了部分细胞，所以总数会不同。",
   modeExpert: "使用 PCMMD 专家框，和论文中的分析相同：只检验分类这一步。",
-  ptNote: "病人 {id}（{dx}）· 这里显示其中 {k} 个视野。", dxDiseased: "患病", dxNormal: "正常",
+  ptNote: "病人 {id}（{dx}）· 全部 {k} 个视野。", dxDiseased: "患病", dxNormal: "正常",
   rTrained: "训练数据", rMeasure: "测量指标", rMeasureV: "每个细胞 {n} 项", rClassifier: "分类器",
   rClassifierV: "XGBoost，500 棵树，深度 6，学习率 0.05；3 个随机种子取平均", rCut: "阈值", rExplain: "解释",
   rExplainV: "XGBoost 自带的精确 TreeSHAP，3 个模型平均", loadErr: "无法加载示例文件：{m}"
@@ -521,7 +521,7 @@ es: {
   rely4: "Use fotos similares a los datos de entrenamiento: frotis de aspirado, tinción de Romanowsky, campos con inmersión 100×. Todavía no se admiten preparaciones digitalizadas completas.",
   rely5: "Las explicaciones en lenguaje sencillo se redactan a partir de los valores SHAP con reglas fijas, por lo que funcionan sin conexión y son reproducibles.",
   modelTitle: "Modelo en uso",
-  foot1: "Fotos de ejemplo: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), con licencia CC BY 4.0. Las fotos se muestran sin modificar.",
+  foot1: "Fotos de ejemplo: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis (Andrade et al., Scientific Data 2025), con licencia CC BY 4.0. Las fotos se han reducido para que carguen más rápido; el análisis usó los originales a tamaño completo.",
   foot2: "PlasmaLENS es un prototipo de investigación. No es un producto sanitario y no debe usarse para diagnosticar ni tratar a pacientes.",
   fieldEx: "Paciente {p} de PCMMD · campo {i} de {n}", reading: "Leyendo {name}…", dropStart: "Arrastre fotos de campo para empezar", loadingEx: "Cargando el ejemplo…",
   cellsFound: "{n} células encontradas", analysing: "analizando…",
@@ -553,7 +553,7 @@ es: {
   copied: "Se copiaron {n} células en CSV.", copyBlocked: "El navegador bloqueó la copia.",
   modeAuto: "PlasmaLENS detecta por sí mismo cada célula nucleada completa, como haría con sus fotos. Los expertos de PCMMD solo delimitaron algunas células, por lo que los totales difieren.",
   modeExpert: "Usa los recuadros de los expertos de PCMMD, como en el análisis del artículo: solo se evalúa el paso de clasificación.",
-  ptNote: "Paciente {id} ({dx}) · aquí se muestran {k} de sus campos.", dxDiseased: "enfermo", dxNormal: "normal",
+  ptNote: "Paciente {id} ({dx}) · sus {k} campos.", dxDiseased: "enfermo", dxNormal: "normal",
   rTrained: "Entrenado con", rMeasure: "Mediciones", rMeasureV: "{n} por célula", rClassifier: "Clasificador",
   rClassifierV: "XGBoost, 500 árboles, profundidad 6, tasa de aprendizaje 0,05; promedio de 3 semillas", rCut: "Umbral", rExplain: "Explicaciones",
   rExplainV: "TreeSHAP exacto de XGBoost, promedio de los 3 modelos", loadErr: "No se pudieron cargar los archivos de ejemplo: {m}"
@@ -575,7 +575,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const probe = document.createElement("span"); probe.hidden = true; document.body.appendChild(probe);
 const css = n => { probe.style.color = "var(" + n + ")"; return getComputedStyle(probe).color; };  // canvas needs a resolved colour
-const S = {meta:null, man:null, pre:{}, bench:null, src:"ex", pid:"02", mode:"auto", cut:0.37, cutSrc:"pre",
+const S = {meta:null, man:null, resCache:{}, bench:null, src:"ex", pid:"02", mode:"auto", cut:0.37, cutSrc:"pre",
   imgs:[], sel:0, selCell:null, showExp:false, spot:{kind:"rand", seed:1, keys:[], ans:{}}, computed:"stored", benchMode:"pre", status:{k:"engIdle", v:{}}};
 const logit = p => Math.log(p/(1-p));
 const ML = () => (LANG !== "en" && S.meta && S.meta.i18n && S.meta.i18n[LANG]) || S.meta;   // model texts in the chosen language
@@ -632,16 +632,38 @@ async function decodeDisplay(blob) {
   const w = full.width, h = full.height; if (disp !== full) full.close();
   return {disp, w, h};
 }
+// Example photos are resized for the web; results stay in original pixel coordinates (im.w, im.h),
+// and im.fw is the width of the file actually loaded. One patient's results arrive first, photos follow on demand.
+function ensureImg(im) {
+  if (!im || !im.url) return Promise.resolve();
+  if (!im._p) im._p = (async () => {
+    const blob = await (await fetch(im.url)).blob();
+    const d = await decodeDisplay(blob); im.blob = blob; im.disp = d.disp; im.fw = d.w;
+    const i = S.imgs.indexOf(im); if (i < 0) return;
+    paintStripItem(i); if (S.sel === i) drawView();
+    if ((S.spot.keys || []).some(k => k.startsWith(i + "-"))) drawSpot();
+    if (S.selCell && S.selCell.startsWith(i + "-")) showDetail();
+  })().catch(() => { im._p = null; });
+  return im._p;
+}
+async function loadImages(imgs) {
+  await ensureImg(imgs[S.sel] || imgs[0]);
+  new Set((S.spot.keys || []).map(k => +k.split("-")[0])).forEach(i => ensureImg(imgs[i]));
+  let next = 0;
+  const lane = async () => { while (S.imgs === imgs && next < imgs.length) await ensureImg(imgs[next++]); };
+  await Promise.all([lane(), lane(), lane()]);
+}
 async function loadPatient(pid) {
   S.src = "ex"; S.pid = pid; S.sel = 0; S.selCell = null; S.computed = "stored"; S.spot.ans = {};
   const p = S.man.patients.find(x => x.id === pid);
-  S.imgs = p.images.map(m => ({name: m.file, w: m.w, h: m.h, expert: m.expert, url: "examples/" + m.file, res: S.pre[m.file] || null, disp: null, blob: null}));
+  const imgs = p.images.map(m => ({name: m.file, w: m.w, h: m.h, expert: null, url: "examples/" + m.file, res: null, disp: null, blob: null, fw: 0, pending: true}));
+  S.imgs = imgs; renderAll();
+  let R = S.resCache[pid];
+  if (!R) R = S.resCache[pid] = await getJSON("examples/" + pid + "/results.json");
+  if (S.imgs !== imgs) return;
+  R.images.forEach((r, i) => { if (imgs[i]) { imgs[i].res = {auto: r}; imgs[i].pending = false; } });
   renderAll();
-  await Promise.all(S.imgs.map(async im => {
-    const blob = await (await fetch(im.url)).blob(); im.blob = blob;
-    const d = await decodeDisplay(blob); im.disp = d.disp;
-    drawStrip(); if (S.imgs[S.sel] === im) drawView(); drawSpot();
-  }));
+  await loadImages(imgs);
 }
 
 /* ---------- field viewer ---------- */
@@ -673,7 +695,7 @@ function drawView() {
     ctx.strokeStyle = isPc(c) ? pc : oc; ctx.lineWidth = sel ? 4.5 : 3; ctx.stroke(path);
   });
   $("#fieldName").textContent = S.src === "ex" ? t("fieldEx", {p: S.pid, i: S.sel + 1, n: S.imgs.length}) : im.name;
-  $("#fieldCells").textContent = r ? t("cellsFound", {n}) : (im.pending ? t("analysing") : "");
+  $("#fieldCells").textContent = r ? t("cellsFound", {n}) : (im.pending ? t(S.src === "ex" ? "loadingEx" : "analysing") : "");
 }
 view.addEventListener("click", ev => {
   const im = S.imgs[S.sel], f = view._fit; if (!im || !f || !im.res || !im.res[S.mode]) return;
@@ -683,21 +705,33 @@ view.addEventListener("click", ev => {
     if (x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && a < ba) { ba = a; best = j; } });
   if (best != null) { S.selCell = S.sel + "-" + best; drawView(); showDetail(); drawSpot(); }
 });
+function paintStripItem(i) {
+  const b = $("#strip").querySelector(`button[data-i="${i}"]`), im = S.imgs[i]; if (!b || !im) return;
+  const ctx = b.querySelector("canvas").getContext("2d");
+  ctx.fillStyle = "#0c0a0f"; ctx.fillRect(0, 0, 172, 128);
+  if (im.disp && im.w) { const k = Math.min(172/im.w, 128/im.h); ctx.drawImage(im.disp, (172-im.w*k)/2, (128-im.h*k)/2, im.w*k, im.h*k); }
+}
+function markStrip() {
+  const st = $("#strip"); st.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.i === S.sel)));
+  const sb = st.querySelector(`button[data-i="${S.sel}"]`);
+  if (sb && (sb.offsetLeft < st.scrollLeft || sb.offsetLeft + sb.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = sb.offsetLeft - 8;
+}
 function drawStrip() {
-  $("#strip").innerHTML = S.imgs.map((im, i) => `<button aria-pressed="${i === S.sel}" data-i="${i}" title="${esc(im.name)}"><canvas width="172" height="128"></canvas></button>`).join("");
-  $("#strip").querySelectorAll("button").forEach(b => {
-    const im = S.imgs[+b.dataset.i], cv = b.querySelector("canvas"), ctx = cv.getContext("2d");
-    ctx.fillStyle = "#0c0a0f"; ctx.fillRect(0, 0, 172, 128);
-    if (im.disp && im.w) { const k = Math.min(172/im.w, 128/im.h); ctx.drawImage(im.disp, (172-im.w*k)/2, (128-im.h*k)/2, im.w*k, im.h*k); }
-    b.onclick = () => { S.sel = +b.dataset.i; drawStrip(); drawView(); };
-  });
+  const st = $("#strip");
+  if (st._imgs !== S.imgs || st.children.length !== S.imgs.length) {
+    st._imgs = S.imgs;
+    st.innerHTML = S.imgs.map((im, i) => `<button aria-pressed="${i === S.sel}" data-i="${i}" title="${esc(im.name)}"><canvas width="172" height="128"></canvas></button>`).join("");
+    st.querySelectorAll("button").forEach(b => b.onclick = () => { S.sel = +b.dataset.i; markStrip(); drawView(); ensureImg(S.imgs[S.sel]); });
+  }
+  S.imgs.forEach((im, i) => paintStripItem(i));
+  markStrip();
 }
 
 /* ---------- counter ---------- */
 function renderCount() {
   const cs = cells(), npc = cs.filter(x => isPc(x.c)).length, n = cs.length, pct = n ? 100*npc/n : null;
   $("#pct").textContent = pctS(pct);
-  $("#pctNote").textContent = n ? t("pctNote", {a: ni(npc), n: ni(n)}) : (S.imgs.some(i => i.pending) ? t("analysing") : t("noCells"));
+  $("#pctNote").textContent = n ? t("pctNote", {a: ni(npc), n: ni(n)}) : (S.imgs.some(i => i.pending) ? t(S.src === "ex" ? "loadingEx" : "analysing") : t("noCells"));
   $("#nPc").textContent = ni(npc); $("#nOc").textContent = ni(n - npc);
 }
 
@@ -809,7 +843,8 @@ async function paintDetail(x, hasHof) {
   const sw = Math.min(side, im.w - x0), sh = Math.min(side, im.h - y0), k = 600 / side;
   if (!cv._bm || cv._key !== x.key) {
     cv._key = x.key; cv._bm = null;
-    try { cv._bm = im.blob ? await createImageBitmap(im.blob, Math.round(x0), Math.round(y0), Math.round(sw), Math.round(sh)) : null; } catch (e) {}
+    const f = im.fw && im.w ? im.fw / im.w : 1;   // example photos are smaller files than the original pixel grid
+    try { cv._bm = im.blob ? await createImageBitmap(im.blob, Math.round(x0*f), Math.round(y0*f), Math.max(1, Math.round(sw*f)), Math.max(1, Math.round(sh*f))) : null; } catch (e) {}
   }
   ctx.fillStyle = "#0c0a0f"; ctx.fillRect(0, 0, 600, 600);
   if (cv._bm) ctx.drawImage(cv._bm, 0, 0, sw*k, sh*k);
@@ -911,7 +946,7 @@ function renderPts() {
   $("#pts").innerHTML = S.man.patients.map(p => `<button data-p="${esc(p.id)}" aria-pressed="${p.id === S.pid && S.src === "ex"}">${esc(p.id)}<small>${esc(p.diagnosis === "diseased" ? t("dxDiseased") : t("dxNormal"))}</small></button>`).join("");
   $("#pts").querySelectorAll("button").forEach(b => b.onclick = () => loadPatient(b.dataset.p));
   const p = S.man.patients.find(x => x.id === S.pid);
-  $("#ptNote").textContent = t("ptNote", {id: p.id, pct: pctS(p.expert_pct), a: p.expert_plasma, n: p.expert_total, dx: p.diagnosis === "diseased" ? t("dxDiseased") : t("dxNormal"), k: p.images.length});
+  $("#ptNote").textContent = t("ptNote", {id: p.id, dx: p.diagnosis === "diseased" ? t("dxDiseased") : t("dxNormal"), k: p.images.length});
 }
 function renderAll() {
   if (S.man) renderPts();
@@ -927,7 +962,6 @@ applyStatic(); renderStatus();
   try {
     [S.meta, S.man] = await Promise.all([getJSON("model/meta.json"), getJSON("examples/manifest.json")]);
     S.cut = S.meta.cutoff; renderModel();
-    S.pre = (await getJSON("examples/precomputed.json", true)) || {};
     await loadPatient(S.pid);
   } catch (e) { $("#fieldName").textContent = t("loadErr", {m: e.message}); }
 })();

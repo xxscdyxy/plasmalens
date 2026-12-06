@@ -12,7 +12,7 @@ The page ships with public PCMMD example photos.
    tick **Add a README file**, and click **Create repository**.
 2. On the repository page click **Add file → Upload files**. Drag in everything inside this folder:
    `index.html`, `worker.js`, `shim.js`, `py_bundle.json`, `README.md` and the folders `examples`, `model` and `pyodide`.
-   Click **Commit changes**. (Every file is under 25 MB and there are fewer than 100, so the browser upload works.)
+   Click **Commit changes**. (The browser uploads at most 100 files at a time, so upload `examples` one patient folder at a time.)
 3. Open **Settings → Pages**. Under *Build and deployment* choose **Deploy from a branch**, branch **main**,
    folder **/ (root)**, and click **Save**.
 4. After 1–3 minutes the site is live at `https://<your-user-name>.github.io/plasmalens/`.
@@ -43,7 +43,7 @@ Double-clicking `index.html` does not work: browsers block the background worker
 | `py_bundle.json` | PlasmaLENS Python code: `segmentation.py`, `features.py`, `detect.py`, `infer.py`, `explain.py` |
 | `model/` | XGBoost models (3 seeds), feature list, cut-off, reference ranges, pixel model for finding cells |
 | `pyodide/` | Python runtime and libraries (numpy, scipy, scikit-image, XGBoost). Zip-format files carry a `.wasm` suffix; `shim.js` handles that |
-| `examples/` | 3 unchanged PCMMD photos per patient, expert boxes (`manifest.json`) and stored results (`precomputed.json`) |
+| `examples/` | Every photo of the 10 PCMMD example patients (344, resized to 2000 px), `manifest.json`, and one `results.json` per patient with the stored analysis |
 
 ## Swap in the BMC-trained model
 
@@ -57,4 +57,4 @@ Xinyi Yang (杨昕怿), xinyi.yang0206@gmail.com
 ## Data credit
 
 Example photos and expert labels: PCMMD, Plasma Cells for Multiple Myeloma Diagnosis
-(Andrade et al., Scientific Data 2025), CC BY 4.0. Photos are unchanged.
+(Andrade et al., Scientific Data 2025), CC BY 4.0. Photos are resized for the web; the analysis used the full-size originals.
